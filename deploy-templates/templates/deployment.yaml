@@ -40,6 +40,12 @@ spec:
             - name: http
               containerPort: {{ .Values.service.port }}
               protocol: TCP
+          # Environment variables passed to the container at runtime.
+          env:
+            - name: API_PORT                            # The port used for listening to requests
+              value: '8080'
+            - name: API_HOST                            # URL for connecting to the backend
+              value: backend-rest.0oqfemca-rest-dev   # URL in format <kubernetes_endpoint>.<kubernetes_namespace>
           livenessProbe:
             {{- toYaml .Values.livenessProbe | nindent 12 }}
           readinessProbe:
